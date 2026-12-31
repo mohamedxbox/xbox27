@@ -81,10 +81,34 @@
     </script>
 
     <style id="xbox-library-visual-theme">
-        #initial-screen {
+        html,
+        body,
+        .mainContainer,
+        #initial-screen,
+        #exploit-main-screen {
+            background: #050907 url("./includes/assets/xbox-library-background.webp?v=2") center center / cover fixed no-repeat !important;
+        }
+        body {
+            position: relative;
+            min-height: 100vh;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.12) 45%, rgba(0,0,0,.52));
+        }
+        .mainContainer {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+        }
+        #initial-screen,
+        #exploit-main-screen {
             position: relative;
             isolation: isolate;
-            background: #050907 url("./includes/assets/xbox-library-background.webp") center center / cover no-repeat !important;
         }
         #initial-screen::before {
             content: "";
@@ -92,7 +116,11 @@
             inset: 0;
             z-index: -1;
             pointer-events: none;
-            background: linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.08) 45%, rgba(0,0,0,.48));
+            background: transparent;
+        }
+        #exploit-main-screen {
+            min-height: 100vh;
+            padding-bottom: 120px;
         }
         #initial-screen #ps-logo-container {
             min-width: 190px;
@@ -122,18 +150,18 @@
             padding:9px 25px; font-weight:800; text-shadow:0 2px 8px #000;
         }
         #xbox-business-info {
-            position:absolute; z-index:20; bottom:18px; left:18px;
+            position:fixed; z-index:9998; bottom:18px; left:18px;
             max-width: min(440px, calc(100% - 150px));
             padding:12px 17px; border:1px solid rgba(132,255,0,.72);
-            border-radius:14px; color:#fff; background:rgba(0,0,0,.78);
-            box-shadow:0 0 22px rgba(70,255,0,.20); backdrop-filter:blur(7px);
+            border-radius:14px; color:#fff; background:rgba(0,0,0,.82);
+            box-shadow:0 0 22px rgba(70,255,0,.22); backdrop-filter:blur(7px);
             direction:rtl; text-align:right; font-family:Tahoma,Arial,sans-serif;
         }
         #xbox-business-info strong { display:block; color:#9aff20; font-size:18px; margin-bottom:3px; }
         #xbox-business-info div { font-size:13px; line-height:1.8; }
         #xbox-business-info a { color:#fff; text-decoration:none; }
         #xbox-qr {
-            position:absolute; z-index:21; right:18px; bottom:18px; width:112px;
+            position:fixed; z-index:9999; right:18px; bottom:18px; width:112px;
             padding:7px; border-radius:12px; background:#fff; color:#111;
             box-shadow:0 0 18px rgba(0,0,0,.5); text-align:center;
             font:700 11px Tahoma,Arial,sans-serif; text-decoration:none;
@@ -148,6 +176,7 @@
             #xbox-business-info strong { font-size:13px; }
             #xbox-business-info div { font-size:10px; }
             #xbox-qr { right:8px; bottom:8px; width:96px; }
+            #exploit-main-screen { padding-bottom: 110px; }
         }
     </style>
 
@@ -274,15 +303,7 @@
                 </svg>
             </button>
         
-            <aside id="xbox-business-info">
-                <strong>مكتب Xbox لصيانة الأجهزة</strong>
-                <div>الشعب – سوق شلال</div>
-                <div>واتساب: <a href="https://wa.me/9647706994593" target="_blank" rel="noopener">07706994593</a></div>
-            </aside>
-            <a id="xbox-qr" href="https://mohamedxbox.github.io/" target="_blank" rel="noopener">
-                <img src="./includes/assets/xbox-library-qr.png" alt="باركود مكتبة Xbox">
-                <span>امسح لفتح المكتبة</span>
-            </a>
+
 
         </section>
 
@@ -1090,6 +1111,16 @@
             }
         });
     </script>
+
+    <aside id="xbox-business-info">
+        <strong>مكتب Xbox لصيانة الأجهزة</strong>
+        <div>الشعب – سوق شلال</div>
+        <div>واتساب: <a href="https://wa.me/9647706994593" target="_blank" rel="noopener">07706994593</a></div>
+    </aside>
+    <a id="xbox-qr" href="https://mohamedxbox.github.io/" target="_blank" rel="noopener">
+        <img src="./includes/assets/xbox-library-qr.png" alt="باركود مكتبة Xbox">
+        <span>امسح لفتح المكتبة</span>
+    </a>
 </body>
 
 </html>
